@@ -93,7 +93,8 @@
 
                     <div class="outer-box">
                         <button class="search-btn">
-                            <a href="result.php?hotel_code=lvjAVP7" target="_blank" rel="noreferrer noopener">Book Now</a>
+                            <a href="result.php?hotel_code=lvjAVP7" target="_blank" rel="noreferrer noopener">Book
+                                Now</a>
                         </button>
                         <div class="mobile-nav-toggler"><i class="icon fa fa-bars"></i></div>
                     </div>
@@ -496,7 +497,7 @@
                                     </div>
                                     <div class="col-sm-12">
                                         <div class="mb-3">
-                                            <input name="form_phone" class="form-control" type="phone"
+                                            <input name="form_phone" class="form-control" type="text"
                                                 placeholder="Phone Number*">
                                         </div>
                                     </div>
@@ -532,7 +533,7 @@
                                     </div>
                                     <div class="col-sm-12">
                                         <div class="mb-3">
-                                            <input name="form_eventDate" class="form-control" type="date"
+                                            <input name="form_eventDate" class="form-control form_eventDate" type="date" id="form_eventDate"
                                                 placeholder="Enter Event Date">
                                         </div>
                                     </div>
@@ -572,12 +573,6 @@
 
 
 
-
-
-
-
-
-
     <!-- End Page Wrapper -->
     <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
     <script src="js/jquery.js"></script>
@@ -598,9 +593,29 @@
     <script src='https://www.google.com/recaptcha/api.js' async defer></script>
 
 
+<script>
+// --- Set Minimum Date for Native Date Picker ---
+    (function () {
+        // 1. Get today's date in YYYY-MM-DD format
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0'); // +1 because months are 0-indexed
+        const day = String(today.getDate()).padStart(2, '0');
+        const todayISO = `${year}-${month}-${day}`;
+        console.log(todayISO)
+        // Apply to all date fields with class .event_date
+        const dateFields = document.querySelectorAll('.form_eventDate');
+        dateFields.forEach(field => {
+            field.setAttribute('min', todayISO);
+        });
+    })();
+</script>
+
+
 
     <script type="text/javascript">
         $(document).ready(function () {
+
 
             $('.service-block-three .inner-box').on('click', function () {
                 var title = $(this).data('title');
@@ -634,7 +649,10 @@
                 messages: {
                     form_name: { required: "Please enter your Name." },
                     form_email: { required: "Email is required.", email: "Please enter a valid email address." },
-                    form_phone: { required: "Please enter your phone number." },
+                    form_phone: {
+                        required: "Please enter your phone number.",
+                        numbersOnly: "Only numbers are allowed."
+                    },                    
                     form_address: { required: "Address is required." },
                     form_eventname: { required: "Please specify the event name." },
                     schedule: { required: "Please select a schedule slot." },

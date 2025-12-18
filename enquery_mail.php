@@ -4,7 +4,7 @@ $body = '';
 require_once("class.phpmailer.php");
 
 // 	$usermail = "sales@ramadaencorekathmandu.com";
-$usermail = "shakyanitish55@gmail.com";
+$usermail = "shakyanitish55@gmail.com";	
 $sitename = "Ramada By Wyndham Itahari";
 $ccusermail = "";
 
@@ -66,10 +66,9 @@ if ($_POST['action'] == "forContact") {
 	if (!$mail->Send()) {
 		echo json_encode(array("action" => "unsuccess", "message" => "We could not sent your message at the time. Please try again later."));
 	} else {
-		echo json_encode(array("action" => "success", "message" => "Your message has been successfully sent."));
+		echo json_encode(array("action" => "success", "message" => "Message received. We'll get back to you soon."));
 	}
-} 
-elseif ($_POST['action'] == "forService") {
+} elseif ($_POST['action'] == "forService") {
 
 	foreach ($_POST as $key => $val) {
 		$$key = $val;
@@ -115,6 +114,18 @@ elseif ($_POST['action'] == "forService") {
 
 	$mail = new PHPMailer(); // defaults to using php "mail()"
 
+
+//Smtp Credential here
+	// $mail->isSMTP();                             // Tell PHPMailer to use SMTP
+	// $mail->Host       = 'smtp.example.com';      // Your SMTP server (e.g., smtp.gmail.com)
+	// $mail->SMTPAuth   = true;                    // Enable SMTP authentication
+	// $mail->Username   = 'shakyanitish55@gmail.com'; // Your full email address
+	// $mail->Password   = 'favbxilwkgzbjscw';     // Your email password (or App Password)
+	// $mail->SMTPSecure = '465';                   // Encryption (tls or ssl)
+	// $mail->Port       = 587;
+//end here
+
+
 	$mail->SetFrom($form_email, $form_name);
 	$mail->AddReplyTo($form_email, $form_name);
 
@@ -136,10 +147,9 @@ elseif ($_POST['action'] == "forService") {
 	if (!$mail->Send()) {
 		echo json_encode(array("action" => "unsuccess", "message" => "We could not sent your message at the time. Please try again later."));
 	} else {
-		echo json_encode(array("action" => "success", "message" => "Your message has been successfully sent."));
+		echo json_encode(array("action" => "success", "message" => "Your inquiry has been submitted successfully."));
 	}
-} 
-elseif ($_POST['action'] == "forHall") {
+} elseif ($_POST['action'] == "forHall") {
 
 
 	// $hall_title = $_POST['hall_title'] ?? '';
@@ -211,6 +221,6 @@ elseif ($_POST['action'] == "forHall") {
 	if (!$mail->Send()) {
 		echo json_encode(array("action" => "unsuccess", "message" => "We could not sent your message at the time. Please try again later."));
 	} else {
-		echo json_encode(array("action" => "success", "message" => "Your message has been successfully sent."));
+		echo json_encode(array("action" => "success", "message" => "Thank you! Our events team will reach out soon."));
 	}
 }

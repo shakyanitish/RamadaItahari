@@ -494,7 +494,7 @@
                                     </div>
                                     <div class="col-sm-12">
                                         <div class="mb-3">
-                                            <input name="form_phone" class="form-control" type="phone"
+                                            <input name="form_phone" class="form-control" type="text"
                                                 placeholder="Phone Number*">
                                         </div>
                                     </div>
@@ -530,7 +530,7 @@
                                     </div>
                                     <div class="col-sm-12">
                                         <div class="mb-3">
-                                            <input name="form_eventDate" class="form-control" type="date"
+                                            <input name="form_eventDate" class="form-control form_eventDate" type="date"
                                                 placeholder="Event Date*">
                                         </div>
                                     </div>
@@ -586,6 +586,25 @@
     <script src='https://www.google.com/recaptcha/api.js' async defer></script>
 
 
+    <script>
+// --- Set Minimum Date for Native Date Picker ---
+    (function () {
+        // 1. Get today's date in YYYY-MM-DD format
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0'); // +1 because months are 0-indexed
+        const day = String(today.getDate()).padStart(2, '0');
+        const todayISO = `${year}-${month}-${day}`;
+        console.log(todayISO)
+        // Apply to all date fields with class .event_date
+        const dateFields = document.querySelectorAll('.form_eventDate');
+        dateFields.forEach(field => {
+            field.setAttribute('min', todayISO);
+        });
+    })();
+</script>
+
+
 
     <script type="text/javascript">
         $(document).ready(function () {
@@ -622,8 +641,10 @@
                 messages: {
                     form_name: { required: "Please enter your Name." },
                     form_email: { required: "Email is required.", email: "Please enter a valid email address." },
-                    form_phone: { required: "Please enter your phone number." },
-                    form_address: { required: "Address is required." },
+                    form_phone: {
+                        required: "Please enter your phone number.",
+                        numbersOnly: "Only numbers are allowed."
+                    },                    form_address: { required: "Address is required." },
                     form_eventname: { required: "Please specify the event name." },
                     schedule: { required: "Please select a schedule slot." },
                     form_eventDate: { required: "Please select a date." },

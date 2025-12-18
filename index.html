@@ -310,9 +310,26 @@
                         <!-- service-block -->
                         <div class="service-block-three col-lg-4 col-md-6 wow fadeInUp">
                             <div class="inner-box" data-bs-toggle="modal" data-bs-target="#exampleModal"
-                                data-title="Anniversary Package" data-image="images/offers/service1-1.jpg">
+                                data-title="Anniversary Package" data-image="images/offers/service1-1.jpg"
+                                data-price="Rs. 15,000 (Executive/Premium), Rs. 20,000 (Junior Suite), Rs. 23,000 (Suite)"
+                                data-package='[
+                                                "Welcome drinks on arrival (Non-Alcoholic)",
+                                                "Early Check in, Late Check-out as per availability",
+                                                "Premium Room with Balcony Access",
+                                                "Continental Buffet Breakfast on NUA All Day Dine In",
+                                                "1 Imported House Wine",
+                                                "4 course Dinner for two (Veg/Non-Veg) like Starter, Main Course, dessert…. Chef Choice",
+                                                "Cake",
+                                                "Free access to pool",
+                                                "Access to health Clubs",
+                                                "Free high-speed Internet Wi-Fi",
+                                                "15% discount on Restaurant and Bar",
+                                                "20% discount on Laundry",
+                                                "Includes Steam/Sauna"
+                                            ]'>
                                 <figure class="image">
-                                    <img src="images/offers/service1-1.jpg" alt="">
+
+                                <img src="images/offers/service1-1.jpg" alt="">
                                 </figure>
                                 <div class="content-box">
                                     <h6 class="title">
@@ -325,7 +342,21 @@
                         <!-- service-block -->
                         <div class="service-block-three col-lg-4 col-md-6 wow fadeInUp">
                             <div class="inner-box" data-bs-toggle="modal" data-bs-target="#exampleModal"
-                                data-title="New Year / Festive Package" data-image="images/offers/service1-2.jpg">
+                                data-title="New Year / Festive Package" data-image="images/offers/service1-2.jpg"
+                                data-price="Rs. 9,000 Nett / or can keep as an Enquiry option." data-package='[
+                                            "Welcome drinks on arrival (Non-Alcoholic)",
+                                            "Early Check in, Late Check-out based on availability",
+                                            "Executive Room",
+                                            "Room Upgradation as per availability",
+                                            "Continental Buffet Breakfast on NUA All Day Dine In",
+                                            "Free access to pool",
+                                            "Access to health Clubs",
+                                            "Free high-speed Wi-Fi",
+                                            "15% discount on Restaurant",
+                                            "20% discount on Laundry",
+                                            "Includes Steam/Sauna"
+                                        ]'>
+
                                 <figure class="image">
                                     <img src="images/offers/service1-2.jpg" alt="">
                                 </figure>
@@ -340,8 +371,21 @@
                         <!-- service-block -->
                         <div class="service-block-three col-lg-4 col-md-6 wow fadeInUp">
                             <div class="inner-box" data-bs-toggle="modal" data-bs-target="#exampleModal"
-                                data-title="Exclusive stay in Junior Suite Offer"
-                                data-image="images/offers/service1-3.jpg">
+                                data-title="Exclusive Stay in Junior Suite Offer"   
+                                data-image="images/offers/service1-3.jpg"
+                                data-price="Rs. 16,000 Nett / or can keep as an Enquiry option." data-package='[
+                                            "Welcome drinks on arrival (Non-Alcoholic)",
+                                            "Early Check-in, Late check-out based on availability",
+                                            "Fruit Basket on first day of check-in",
+                                            "Continental Buffet Breakfast on NUA All Day Dine In",
+                                            "Free access to pool",
+                                            "Access to health Clubs",
+                                            "Free high-speed Wi-Fi",
+                                            "15% discount on Restaurant",
+                                            "20% discount on Laundry",
+                                            "Includes Steam/Sauna"
+                                        ]'>
+
                                 <figure class="image">
                                     <img src="images/offers/service1-3.jpg" alt="">
                                 </figure>
@@ -917,7 +961,9 @@
                             <img id="modalOfferImage" src="" alt="">
                             <div class="comtent-pakage">
                                 <h4>Our Package include</h4>
-                                <ul>
+                                <ul id="packageList"></ul>
+                                <p class="mt-3 fw-bold text-dark" id="packagePrice"></p>
+                                <!-- <ul>
                                     <li>Welcome drinks on arrival (Non-Alcoholic)</li>
                                     <li>Early Check in, Late Check-out as per availability</li>
                                     <li>Premium Room with Balcony Access</li>
@@ -932,7 +978,7 @@
                                     <li>15% discount on Restaurant and Bar</li>
                                     <li>20% discount on Laundry.</li>
                                     <li>Includes Steam/Sauna</li>
-                                </ul>
+                                </ul> -->
 
                             </div>
                         </div>
@@ -1031,13 +1077,26 @@
         $(document).ready(function () {
 
             $('.service-block-three .inner-box').on('click', function () {
+
                 var title = $(this).data('title');
                 var image = $(this).data('image');
+                var price = $(this).data('price');
+                var packages = $(this).data('package');
 
                 $('#exampleModalLabel').text(title);
                 $('#modalOfferImage').attr('src', image);
                 $('#service_title').val(title);
+
+                $('#packagePrice').text("Selling Price of the Package is "+price);
+
+                var listHtml = '';
+                packages.forEach(function (item) {
+                    listHtml += '<li>' + item + '</li>';
+                });
+
+                $('#packageList').html(listHtml);
             });
+
 
             // numbers only validation
             $.validator.addMethod("numbersOnly", function (value, element) {
